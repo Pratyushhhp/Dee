@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confidential Medical File</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    width: 90%;
+    max-width: 380px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden { display: none; }
+
+button {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d94;
+    color: white;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e60073;
+}
+
+#reportBox {
+    background:#fff5fa;
+    padding:15px;
+    border-radius:12px;
+    text-align:left;
+    font-size:13px;
+    line-height:1.6;
+    min-height:130px;
+    margin-top:15px;
+}
+
+.character {
+    font-size: 42px;
+    animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.speech-bubble {
+    background: #fff5fa;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 10px;
+    font-size: 13px;
+    min-height: 60px;
+}
+
+#responseText {
+    margin-top:15px;
+    font-size:13px;
+    color:#555;
+    min-height:50px;
+    white-space: pre-line;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+    <h2>🩺 Patient Intake Form</h2>
+    <div id="reportBox"><span id="typedText"></span></div>
+    <button onclick="nextPage(2)">Continue Assessment</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+    <h2>Clinical Assistant Report</h2>
+    <div class="character">🧑‍⚕️</div>
+    <div class="speech-bubble" id="assistantText">
+        Hello. I have some findings regarding this patient.
+    </div>
+    <button onclick="nextObservation()">Next Finding</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="page3">
+    <h2>Final Recommendation</h2>
+    <p>
+        Are you planning to come to Bangalore this Valentine? 💌
+    </p>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn" onclick="noClicked()">No 🙃</button>
+
+    <div id="responseText"></div>
+</div>
+
+<script>
+
+// PAGE 1 TYPING
+const reportLines = [
+"Patient Name: Pratyush",
+"Occupation: Overthinking enthusiast",
+"",
+"Primary Complaint:",
+"Persistent distraction after meeting one physiotherapist.",
+"",
+"Aggravating Factors:",
+"Her smile. Her voice. Her travel stories.",
+"",
+"Severity: Increasing."
+];
+
+let lineIndex = 0;
+function typeWriter() {
+    if (lineIndex < reportLines.length) {
+        document.getElementById("typedText").innerHTML += reportLines[lineIndex] + "<br>";
+        lineIndex++;
+        setTimeout(typeWriter, 320);
+    }
+}
+window.onload = typeWriter;
+
+
+// NAVIGATION
+function nextPage(pageNumber) {
+    document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+    document.getElementById('page' + pageNumber).classList.remove('hidden');
+}
+
+
+// PAGE 2 OBSERVATIONS
+const observations = [
+"Posture improves when texting her.",
+"Elevated heart rate during late-night chats.",
+"Increased motivation to align travel schedules.",
+"Coffee therapy in Bangalore strongly recommended."
+];
+
+let obsIndex = 0;
+function nextObservation() {
+    if (obsIndex < observations.length) {
+        document.getElementById("assistantText").innerText = observations[obsIndex];
+        obsIndex++;
+    } else {
+        nextPage(3);
+    }
+}
+
+
+// CREATIVE SAVAGE RESPONSES
+const savageReplies = [
+`⚠️ Response Analysis:
+Confidence level detected: 12%.
+Recommendation: Reconsider.`,
+
+`🧠 Behavioral Insight:
+That "No" lacked emotional conviction.`,
+
+`📊 Travel Pattern Review:
+Probability of Bangalore visit: 78%.
+Suspicious response logged.`,
+
+`🩺 Clinical Observation:
+Denial phase detected.
+Common in early crush cases.`,
+
+`🔎 Micro-expression Scan:
+Smile detected while clicking "No".`,
+
+`📌 Final Notice:
+This system remains unconvinced.`
+];
+
+let noCount = 0;
+
+function noClicked() {
+    const response = document.getElementById("responseText");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    noCount++;
+
+    if (noCount < 4) {
+        const reply = savageReplies[Math.floor(Math.random() * savageReplies.length)];
+        response.innerText = reply;
+    } else {
+        response.innerText = "🧾 Conclusion: Let’s not pretend anymore.";
+        yesBtn.innerText = "Alright… Yes 💖";
+        noBtn.innerText = "Okay fine, Yes 😌";
+        noBtn.onclick = yesClicked;
+    }
+}
+
+function yesClicked() {
+    document.body.innerHTML = `
+        <div style="padding:30px; text-align:center; font-family:Poppins;">
+            <h2 style="color:#ff3385;">🩺 Appointment Confirmed</h2>
+            <p>
+                Proposed Date: 14th February<br>
+                Location: Somewhere in Bangalore ☕<br>
+                Status: Awaiting physiotherapist’s availability
+            </p>
+            <br>
+            <p style="font-size:13px; color:#555;">
+                Further treatment may extend beyond coffee depending on the physiotherapist’s assessment.
+            </p>
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
